@@ -127,6 +127,43 @@
     box-shadow:0 8px 20px rgba(22,163,74,.40);
   }
   .search .go:hover{filter:brightness(1.07)}
+  .search .mic{
+    flex:none;width:52px;height:52px;border:1.5px solid var(--green-line);border-radius:50%;
+    background:#effaf2;color:var(--green-dark);display:grid;place-items:center;padding:0;
+  }
+  .search .mic svg{width:24px;height:24px}
+  .search .mic:hover{background:#dcf2e4}
+  .search .mic.listening{
+    background:linear-gradient(140deg,#f87171,#dc2626);border-color:transparent;color:#fff;
+    animation:mic-pulse 1.15s ease-in-out infinite;
+  }
+  @keyframes mic-pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}
+    50%{box-shadow:0 0 0 10px rgba(220,38,38,0)}
+  }
+  .voice-status{
+    display:none;max-width:820px;margin:14px auto 0;padding:10px 18px;border-radius:14px;
+    background:rgba(6,40,40,.55);border:1px solid rgba(255,255,255,.34);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#eafff1;font-size:14.5px;font-weight:600;text-align:center;
+  }
+  .voice-status.show{display:block}
+  .voice-status.error{background:rgba(127,29,29,.72);border-color:rgba(254,202,202,.55);color:#fff1f2}
+
+  /* ---------- Nút Home nổi cạnh phải: luôn hiện, cuộn tới đâu cũng thấy ---------- */
+  .home-btn{
+    position:fixed;z-index:9999;
+    right:max(16px,env(safe-area-inset-right,0px));
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:12px 20px;
+    border:2px solid rgba(255,255,255,.9);border-radius:999px;color:#fff;
+    background:linear-gradient(92deg,#16a34a,#0d9488);
+    box-shadow:0 12px 30px rgba(11,61,36,.42),0 3px 10px rgba(0,0,0,.25);
+    font-weight:800;font-size:15.5px;
+  }
+  .home-btn svg{width:23px;height:23px;flex:none}
+  .home-btn:hover{filter:brightness(1.08)}
+  .home-btn:active{transform:translateY(1px)}
   .recent{display:none;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:18px auto 0;max-width:900px}
   .recent.show{display:flex}
   .recent .rlabel{color:rgba(255,255,255,.9);font-size:13.5px;font-weight:700}
@@ -421,7 +458,9 @@
     .head img.logo{height:40px}
     .hero{padding:32px 0 58px}
     .hero .sub{font-size:15px}
-    .search .go{padding:10px 16px}
+    .search .go{padding:10px 14px}
+    .search .mic{width:48px;height:48px}
+    .home-btn{min-height:54px;padding:11px 18px;right:max(12px,env(safe-area-inset-right,0px))}
     .search>svg{margin-left:10px}
     .filters .frow{grid-template-columns:1fr}
     .filters .frow.select-row{grid-template-columns:1fr}
@@ -456,9 +495,10 @@
     html{scroll-behavior:auto}
     .chev,.quick button,.scope-chev,.notice-chev{transition:none}
     .quick button:hover{transform:none}
+    .search .mic.listening{animation:none}
   }
   @media print{
-    .quick-wrap,.recent,.filters,.copy-btn,.contacts,.show-more,.hint,.search .go,.search .clear{display:none}
+    .quick-wrap,.recent,.filters,.copy-btn,.contacts,.show-more,.hint,.search .go,.search .clear,.search .mic,.voice-status,.home-btn{display:none}
     .hero-band{background:#fff;color:#14231a}
     .hero-band::after{display:none}
     h1,.hero .sub,.head .who .name{color:#14532d;text-shadow:none}
@@ -476,22 +516,6 @@
     .notice-toggle{display:none}
     .notice-body{display:block !important}
   }
-
-/* Nút Home lên đầu trang */
-#home-top-btn{position:fixed!important;right:18px;bottom:18px;z-index:2147483647!important;display:flex;align-items:center;gap:7px;padding:11px 16px;border:0;border-radius:999px;background:#15803d;color:#fff;font:700 15px Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}
-#home-top-btn.show{opacity:1!important;visibility:visible!important;transform:translateY(0)!important}
-#home-top-btn:hover{background:#166534}
-#home-top-btn:focus-visible{outline:3px solid #facc15;outline-offset:2px}
-@media(max-width:640px){#home-top-btn{right:12px;bottom:12px;padding:10px 14px;font-size:14px}}
-@media print{#home-top-btn{display:none!important}}
-
-/* Tìm kiếm bằng giọng nói */
-.search .voice{flex:0 0 auto;border:0;border-radius:999px;background:#dc2626;color:#fff;font:700 15px Arial,sans-serif;padding:10px 14px;cursor:pointer}
-.search .voice:hover{background:#b91c1c}
-.search .voice.listening{background:#7f1d1d;animation:voicePulse 1s infinite}
-@keyframes voicePulse{50%{box-shadow:0 0 0 7px rgba(220,38,38,.22)}}
-#voice-status{min-height:20px;margin-top:6px;color:#166534;font:600 14px Arial,sans-serif}
-@media(max-width:640px){.search .voice{padding:9px 11px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -520,10 +544,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="q" type="search" placeholder="Nhập mã lỗi hoặc từ khóa… ví dụ: F13, IE112, 2001, ID005, qua tai, cach dien, BMS" autocomplete="off" aria-label="Tìm kiếm mã lỗi">
         <button class="clear" id="clear-q" type="button" aria-label="Xóa từ khóa">✕</button>
-        <button class="voice" id="voice-search" type="button" aria-label="Tìm kiếm bằng giọng nói" title="Tìm kiếm bằng giọng nói">🎤</button>
+        <button class="mic" id="voice-btn" type="button" aria-label="Tìm kiếm bằng giọng nói" aria-pressed="false" title="Tìm kiếm bằng giọng nói">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg>
+        </button>
         <button class="go" id="search-go" type="button">Tìm kiếm →</button>
       </div>
-      <div id="voice-status" role="status" aria-live="polite"></div>
+      <p class="voice-status" id="voice-status" role="status" aria-live="polite"></p>
       <div class="recent" id="recent" aria-label="Mã vừa tra gần đây"></div>
     </section>
   </div>
@@ -663,6 +689,11 @@
     </div>
   </footer>
 </main>
+
+<button class="home-btn" id="home-btn" type="button" aria-label="Về đầu trang" title="Về đầu trang">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7.5 8.5 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/></svg>
+  Home
+</button>
 
 <script>
 "use strict";
@@ -1118,6 +1149,137 @@ document.getElementById("clear-q").addEventListener("click", function(){
   searchBox.classList.remove("has-text");
   render(); qInput.focus();
 });
+
+/* ---------- Nút Home nổi: luôn hiện cạnh phải, bấm về đầu trang ---------- */
+document.getElementById("home-btn").addEventListener("click", function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  if(window.matchMedia && window.matchMedia("(pointer: fine)").matches){
+    setTimeout(function(){ qInput.focus({preventScroll:true}); }, reduce ? 0 : 500);
+  }
+});
+
+/* ---------- Tìm kiếm bằng giọng nói (tiếng Việt) ----------
+   Bấm icon mic -> xin quyền micro bằng getUserMedia trước để trình duyệt
+   hiện hộp hỏi quyền, cấp quyền xong mới bật nhận dạng giọng nói. */
+var voiceBtn = document.getElementById("voice-btn");
+var voiceStatus = document.getElementById("voice-status");
+var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+var recog = null, listening = false, voiceStopRequested = false, voiceGotFinal = false, voiceHadError = false;
+
+function setVoiceStatus(msg, isError){
+  voiceStatus.textContent = msg || "";
+  voiceStatus.className = "voice-status" + (msg ? " show" : "") + (isError ? " error" : "");
+}
+function setListening(on){
+  listening = on;
+  voiceBtn.classList.toggle("listening", on);
+  voiceBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  voiceBtn.setAttribute("aria-label", on ? "Đang nghe, bấm để dừng" : "Tìm kiếm bằng giọng nói");
+  voiceBtn.title = on ? "Đang nghe, bấm để dừng" : "Tìm kiếm bằng giọng nói";
+}
+function normalizeSpoken(text){
+  var t = String(text || "").trim().replace(/[.!?。]+$/, "").trim();
+  /* Đọc mã lỗi: "ép 58" -> F58, "i đê 005" -> ID005, "F 58" -> F58 */
+  t = t.replace(/^(ép|ep)\s*(\d)/i, "F$2")
+       .replace(/^(i\s*đê|i\s*de|id)\s*(\d)/i, "ID$2")
+       .replace(/^(i\s*e|ie)\s*(\d)/i, "IE$2")
+       .replace(/^([a-zA-Z]{1,3})\s+(\d)/, "$1$2");
+  return t;
+}
+function voiceErrorMessage(code){
+  if(code === "not-allowed" || code === "service-not-allowed"){
+    return "Trình duyệt chưa cấp quyền micro cho trang này. Anh bấm biểu tượng ổ khóa (hoặc biểu tượng cài đặt) cạnh thanh địa chỉ, chọn Quyền của trang web → Micro → Cho phép, rồi bấm lại icon mic. Nếu đang mở trang trong khung nhúng bị chặn micro, anh mở trang trực tiếp bằng Chrome/Edge rồi thử lại.";
+  }
+  if(code === "no-speech") return "Chưa nghe thấy tiếng nói. Anh bấm lại icon mic rồi đọc mã lỗi hoặc từ khóa, ví dụ: F58, quá tải, mất giao tiếp BMS.";
+  if(code === "audio-capture") return "Không tìm thấy micro trên thiết bị. Anh kiểm tra micro/tai nghe rồi bấm lại icon mic.";
+  if(code === "network") return "Nhận dạng giọng nói cần mạng nhưng kết nối đang lỗi. Anh kiểm tra mạng rồi bấm lại icon mic.";
+  if(code === "language-not-supported") return "Trình duyệt chưa hỗ trợ nhận dạng tiếng Việt. Anh thử Chrome/Edge bản mới, hoặc gõ mã lỗi vào ô tìm kiếm.";
+  return "Chưa nhận dạng được giọng nói. Anh bấm lại icon mic và đọc rõ mã lỗi, hoặc gõ vào ô tìm kiếm.";
+}
+function startRecognition(){
+  if(!SpeechRec){
+    setVoiceStatus("Trình duyệt này chưa hỗ trợ tìm kiếm bằng giọng nói. Anh dùng Chrome hoặc Edge bản mới rồi bấm lại icon mic; trên điện thoại cũng có thể bấm micro trên bàn phím khi gõ vào ô tìm kiếm.", true);
+    return;
+  }
+  voiceStopRequested = false; voiceGotFinal = false; voiceHadError = false;
+  recog = new SpeechRec();
+  recog.lang = "vi-VN";
+  recog.interimResults = true;
+  recog.continuous = false;
+  recog.maxAlternatives = 1;
+  recog.onstart = function(){
+    setListening(true);
+    setVoiceStatus("Đang nghe… anh đọc mã lỗi hoặc từ khóa, ví dụ: F58, quá tải, mất giao tiếp BMS. Bấm lại icon mic để dừng.");
+  };
+  recog.onresult = function(ev){
+    var interim = "", finalText = "";
+    for(var i = ev.resultIndex; i < ev.results.length; i++){
+      var transcript = ev.results[i][0].transcript;
+      if(ev.results[i].isFinal) finalText += transcript; else interim += transcript;
+    }
+    if(interim){
+      qInput.value = normalizeSpoken(interim);
+      searchBox.classList.toggle("has-text", !!qInput.value);
+      setVoiceStatus("Đang nghe: “" + interim.trim() + "”");
+    }
+    if(finalText.trim()){
+      voiceGotFinal = true;
+      qInput.value = normalizeSpoken(finalText);
+      searchBox.classList.toggle("has-text", !!qInput.value);
+      setVoiceStatus("Đã nghe: “" + qInput.value + "” — đang tìm kiếm.");
+      runSearch();
+    }
+  };
+  recog.onerror = function(ev){
+    if(ev.error === "aborted" && voiceStopRequested) return;
+    voiceHadError = true;
+    setVoiceStatus(voiceErrorMessage(ev.error), true);
+  };
+  recog.onend = function(){
+    setListening(false);
+    recog = null;
+    if(!voiceGotFinal && !voiceHadError && !voiceStopRequested){
+      setVoiceStatus("Chưa nghe rõ. Anh bấm lại icon mic rồi đọc mã lỗi hoặc từ khóa.", true);
+    }
+  };
+  try {
+    recog.start();
+  } catch(e) {
+    setListening(false);
+    recog = null;
+    setVoiceStatus(voiceErrorMessage(""), true);
+  }
+}
+voiceBtn.addEventListener("click", function(){
+  if(listening && recog){
+    voiceStopRequested = true;
+    try { recog.stop(); } catch(e) {}
+    setVoiceStatus("Đã dừng nghe.");
+    return;
+  }
+  if(!SpeechRec){
+    setVoiceStatus("Trình duyệt này chưa hỗ trợ tìm kiếm bằng giọng nói. Anh dùng Chrome hoặc Edge bản mới rồi bấm lại icon mic; trên điện thoại cũng có thể bấm micro trên bàn phím khi gõ vào ô tìm kiếm.", true);
+    return;
+  }
+  /* Xin quyền micro ngay trong thao tác bấm để trình duyệt hiện hộp hỏi quyền */
+  if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    setVoiceStatus("Đang xin quyền micro… khi trình duyệt hỏi, anh bấm Cho phép.");
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      stream.getTracks().forEach(function(track){ track.stop(); });
+      startRecognition();
+    }).catch(function(err){
+      var name = err && err.name ? err.name : "";
+      if(name === "NotFoundError" || name === "OverconstrainedError"){
+        setVoiceStatus(voiceErrorMessage("audio-capture"), true);
+      } else {
+        setVoiceStatus(voiceErrorMessage("not-allowed"), true);
+      }
+    });
+  } else {
+    startRecognition();
+  }
+});
 modelSel.addEventListener("change", function(){
   state.model = modelSel.value; state.limit = PAGE;
   buildGroups(); render();
@@ -1177,50 +1339,6 @@ buildModels();
 buildGroups();
 buildQuick();
 render();
-/* Nút Home: hiện khi cuộn xuống, bấm về đầu trang */
-document.addEventListener("DOMContentLoaded",function(){
-  var btn=document.getElementById("home-top-btn");
-  function toggle(){ btn.classList.toggle("show", window.scrollY>100); }
-  window.addEventListener("scroll", toggle, {passive:true});
-  toggle();
-  btn.addEventListener("click", function(){
-    window.scrollTo({top:0, behavior:"smooth"});
-    var q=document.getElementById("q");
-    if(q) setTimeout(function(){ q.focus({preventScroll:true}); }, 450);
-  });
-});
-
-/* Tìm kiếm bằng giọng nói tiếng Việt */
-document.addEventListener("DOMContentLoaded",function(){
-  var btn=document.getElementById("voice-search");
-  var status=document.getElementById("voice-status");
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!btn) return;
-  if(!SR){ btn.addEventListener("click",function(){ status.textContent="Trình duyệt này chưa hỗ trợ tìm bằng giọng nói. Anh dùng Chrome/Edge và cấp quyền micro nhé."; }); return; }
-  var rec=new SR(); rec.lang="vi-VN"; rec.interimResults=true; rec.maxAlternatives=1;
-  var listening=false;
-  function clean(t){ return t.replace(/^(tìm|tra cứu|mã lỗi|mã)\s+/i,"").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim(); }
-  btn.addEventListener("click",async function(){
-    if(listening){ rec.stop(); return; }
-    status.textContent="Đang xin quyền micro…";
-    try{
-      if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-        var stream=await navigator.mediaDevices.getUserMedia({audio:true});
-        stream.getTracks().forEach(function(t){t.stop();});
-      }
-      rec.start();
-    }catch(e){ status.textContent="Chưa được cấp quyền micro. Anh bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi thử lại nhé."; }
-  });
-  rec.onstart=function(){ listening=true; btn.classList.add("listening"); btn.textContent="●"; status.textContent="Anh đọc mã lỗi hoặc từ khóa, ví dụ: F58, quá tải, mất giao tiếp BMS."; };
-  rec.onresult=function(ev){
-    var text=""; for(var i=ev.resultIndex;i<ev.results.length;i++) text+=ev.results[i][0].transcript;
-    text=clean(text); qInput.value=text; searchBox.classList.toggle("has-text",!!text);
-    if(ev.results[ev.results.length-1].isFinal){ status.textContent="Đã nghe: "+text; runSearch(); }
-  };
-  rec.onerror=function(ev){ status.textContent=ev.error==="not-allowed"?"Anh chưa cấp quyền micro cho trang này.":"Chưa nghe rõ, anh bấm micro đọc lại nhé."; };
-  rec.onend=function(){ listening=false; btn.classList.remove("listening"); btn.textContent="🎤"; };
-});
 </script>
-<button id="home-top-btn" type="button" aria-label="Về đầu trang" title="Về đầu trang">⌂ Home</button>
 </body>
 </html>
