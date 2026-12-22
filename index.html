@@ -1178,7 +1178,7 @@ buildGroups();
 buildQuick();
 render();
 /* Nút Home: hiện khi cuộn xuống, bấm về đầu trang */
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
   var btn=document.getElementById("home-top-btn");
   function toggle(){ btn.classList.toggle("show", window.scrollY>100); }
   window.addEventListener("scroll", toggle, {passive:true});
@@ -1188,7 +1188,38 @@ render();
     var q=document.getElementById("q");
     if(q) setTimeout(function(){ q.focus({preventScroll:true}); }, 450);
   });
-})();
+});
+
+/* Tìm kiếm bằng giọng nói tiếng Việt */
+document.addEventListener("DOMContentLoaded",function(){
+  var btn=document.getElementById("voice-search");
+  var status=document.getElementById("voice-status");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!btn) return;
+  if(!SR){ btn.addEventListener("click",function(){ status.textContent="Trình duyệt này chưa hỗ trợ tìm bằng giọng nói. Anh dùng Chrome/Edge và cấp quyền micro nhé."; }); return; }
+  var rec=new SR(); rec.lang="vi-VN"; rec.interimResults=true; rec.maxAlternatives=1;
+  var listening=false;
+  function clean(t){ return t.replace(/^(tìm|tra cứu|mã lỗi|mã)\s+/i,"").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim(); }
+  btn.addEventListener("click",async function(){
+    if(listening){ rec.stop(); return; }
+    status.textContent="Đang xin quyền micro…";
+    try{
+      if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+        var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        stream.getTracks().forEach(function(t){t.stop();});
+      }
+      rec.start();
+    }catch(e){ status.textContent="Chưa được cấp quyền micro. Anh bấm biểu tượng ổ khóa/micro trên thanh địa chỉ, cho phép micro rồi thử lại nhé."; }
+  });
+  rec.onstart=function(){ listening=true; btn.classList.add("listening"); btn.textContent="●"; status.textContent="Anh đọc mã lỗi hoặc từ khóa, ví dụ: F58, quá tải, mất giao tiếp BMS."; };
+  rec.onresult=function(ev){
+    var text=""; for(var i=ev.resultIndex;i<ev.results.length;i++) text+=ev.results[i][0].transcript;
+    text=clean(text); qInput.value=text; searchBox.classList.toggle("has-text",!!text);
+    if(ev.results[ev.results.length-1].isFinal){ status.textContent="Đã nghe: "+text; runSearch(); }
+  };
+  rec.onerror=function(ev){ status.textContent=ev.error==="not-allowed"?"Anh chưa cấp quyền micro cho trang này.":"Chưa nghe rõ, anh bấm micro đọc lại nhé."; };
+  rec.onend=function(){ listening=false; btn.classList.remove("listening"); btn.textContent="🎤"; };
+});
 </script>
 <button id="home-top-btn" type="button" aria-label="Về đầu trang" title="Về đầu trang">⌂ Home</button>
 </body>
