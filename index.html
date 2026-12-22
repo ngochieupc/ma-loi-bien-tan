@@ -484,6 +484,14 @@
 #home-top-btn:focus-visible{outline:3px solid #facc15;outline-offset:2px}
 @media(max-width:640px){#home-top-btn{right:12px;bottom:12px;padding:10px 14px;font-size:14px}}
 @media print{#home-top-btn{display:none!important}}
+
+/* Tìm kiếm bằng giọng nói */
+.search .voice{flex:0 0 auto;border:0;border-radius:999px;background:#dc2626;color:#fff;font:700 15px Arial,sans-serif;padding:10px 14px;cursor:pointer}
+.search .voice:hover{background:#b91c1c}
+.search .voice.listening{background:#7f1d1d;animation:voicePulse 1s infinite}
+@keyframes voicePulse{50%{box-shadow:0 0 0 7px rgba(220,38,38,.22)}}
+#voice-status{min-height:20px;margin-top:6px;color:#166534;font:600 14px Arial,sans-serif}
+@media(max-width:640px){.search .voice{padding:9px 11px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -512,8 +520,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="q" type="search" placeholder="Nhập mã lỗi hoặc từ khóa… ví dụ: F13, IE112, 2001, ID005, qua tai, cach dien, BMS" autocomplete="off" aria-label="Tìm kiếm mã lỗi">
         <button class="clear" id="clear-q" type="button" aria-label="Xóa từ khóa">✕</button>
+        <button class="voice" id="voice-search" type="button" aria-label="Tìm kiếm bằng giọng nói" title="Tìm kiếm bằng giọng nói">🎤 Nói</button>
         <button class="go" id="search-go" type="button">Tìm kiếm →</button>
       </div>
+      <div id="voice-status" role="status" aria-live="polite"></div>
       <div class="recent" id="recent" aria-label="Mã vừa tra gần đây"></div>
     </section>
   </div>
