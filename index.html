@@ -155,7 +155,7 @@
     position:fixed;z-index:9999;
     right:max(16px,env(safe-area-inset-right,0px));
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:12px 20px;
+    display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:0;
     border:2px solid rgba(255,255,255,.9);border-radius:999px;color:#fff;
     background:linear-gradient(92deg,#16a34a,#0d9488);
     box-shadow:0 12px 30px rgba(11,61,36,.42),0 3px 10px rgba(0,0,0,.25);
@@ -460,7 +460,7 @@
     .hero .sub{font-size:15px}
     .search .go{padding:10px 14px}
     .search .mic{width:48px;height:48px}
-    .home-btn{min-height:54px;padding:11px 18px;right:max(12px,env(safe-area-inset-right,0px))}
+    .home-btn{width:50px;height:50px;min-height:50px;padding:0;right:max(12px,env(safe-area-inset-right,0px))}
     .search>svg{margin-left:10px}
     .filters .frow{grid-template-columns:1fr}
     .filters .frow.select-row{grid-template-columns:1fr}
@@ -692,7 +692,6 @@
 
 <button class="home-btn" id="home-btn" type="button" aria-label="Về đầu trang" title="Về đầu trang">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7.5 8.5 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/></svg>
-  Home
 </button>
 
 <script>
